@@ -27,6 +27,9 @@ Requires: alsa-ucm-conf
 Requires: jolla-settings-system-orientation
 Requires: jolla-settings-system-sideloading
 Requires: pulseaudio-module-keepalive
+Provides: ofono-configs
+Obsoletes: ofono-configs-mer
+Obsoletes: ofono-configs-binder
 
 # Vibra
 Requires: libngf-qt5-qtfeedback
