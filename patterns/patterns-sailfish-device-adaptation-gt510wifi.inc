@@ -30,6 +30,7 @@ Requires: pulseaudio-module-keepalive
 Provides: ofono-configs
 Obsoletes: ofono-configs-mer
 Obsoletes: ofono-configs-binder
+Requires: msm-firmware-loader
 
 # Vibra
 Requires: libngf-qt5-qtfeedback
