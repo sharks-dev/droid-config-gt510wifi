@@ -2,3 +2,4 @@
 /usr/lib/systemd/system/droid-hal-init.service
 /usr/lib/systemd/system/droid-late-start.service
 /usr/lib/systemd/system/graphical.target.wants/droid-late-start.service
+/etc/ofono/binder.conf
