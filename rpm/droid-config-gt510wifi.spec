@@ -20,8 +20,8 @@
 %define pixel_ratio 1.0
 
 %include droid-configs-device/droid-configs.inc
-%include patterns/patterns-sailfish-device-adaptation-@DEVICE@.inc
-%include patterns/patterns-sailfish-device-configuration-@DEVICE@.inc
+%include patterns/patterns-sailfish-device-adaptation-gt510wifi.inc
+%include patterns/patterns-sailfish-device-configuration-gt510wifi.inc
 
 # IMPORTANT if you want to comment out any macros in your .spec, delete the %
 # sign, otherwise they will remain defined! E.g.:
