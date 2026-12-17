@@ -8,6 +8,7 @@ Requires: droid-config-gt510wifi-flashing
 Requires: droid-config-gt510wifi-bluez5
 Requires: droid-hal-version-gt510wifi
 Requires: droid-hal-gt510wifi-img-boot
+Requires: droid-hal-gt510wifi-extlinux
 
 # Native packages
 Requires: droid-firmware-gt510wifi
