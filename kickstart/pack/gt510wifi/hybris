@@ -1,5 +1,7 @@
 pushd $IMG_OUT_DIR
 
+HIDDEN_SECTORS=122880
+
 DEVICE_VERSION_FILE=./hw-release
 if [[ -a $DEVICE_VERSION_FILE ]]; then
   source $DEVICE_VERSION_FILE
@@ -31,6 +33,14 @@ ROOTSIZE=$IMGSIZE; ROOTBLOCKS=$IMGBLOCKS; ROOTSECTORS=$IMGSECTORS
 resizeloop home.img
 HOMESIZE=$IMGSIZE; HOMEBLOCKS=$IMGBLOCKS; HOMESECTORS=$IMGSECTORS
 
+# lk2nd boot partition
+mkdir rootmnt
+mount -o ro,loop root.img rootmnt
+dd if=/dev/zero bs=512 count=0 of=hidden.img seek=$HIDDEN_SECTORS
+/sbin/mkfs.ext2 -F -L sfboot -d rootmnt/boot hidden.img
+umount rootmnt
+rmdir rootmnt
+
 # The userdata image only has to hold root and home. The initrd grows it to the partition on first boot.
 USERDATA_SECTORS=$(/usr/bin/expr $ROOTSECTORS + $HOMESECTORS + 200000)
 dd if=/dev/zero bs=512 count=0 of=userdata.img seek=$USERDATA_SECTORS
@@ -49,15 +59,17 @@ dd if=home.img bs=$BLOCKSIZE count=$HOMEBLOCKS of=/dev/sailfish/home
 /sbin/losetup -d $DATA_LOOP
 rm home.img root.img
 
-/usr/bin/img2simg userdata.img sailfish-userdata.img
-rm userdata.img
+for PART in userdata hidden; do
+  /usr/bin/img2simg $PART.img sailfish-$PART.img
+  rm $PART.img
+done
 
 cat > flash.sh <<'EOF_FLASH'
 #!/bin/bash
 set -e
 cd "$(dirname "$0")"
-fastboot flash boot hybris-boot.img
 fastboot flash userdata sailfish-userdata.img
+fastboot flash hidden sailfish-hidden.img
 EOF_FLASH
 chmod 755 flash.sh
 
