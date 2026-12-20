@@ -12,6 +12,7 @@ Requires: droid-hal-gt510wifi-extlinux
 
 # Native packages
 Requires: droid-firmware-gt510wifi
+Requires: droid-firmware-gt510wifi-wlan-nv
 
 Requires: mesa-dri-drivers
 Requires: mesa-libEGL
