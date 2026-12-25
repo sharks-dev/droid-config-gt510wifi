@@ -33,7 +33,13 @@ Requires: pulseaudio-module-keepalive
 Provides: ofono-configs
 Obsoletes: ofono-configs-mer
 Obsoletes: ofono-configs-binder
+
+# gt510wifi / msm8916 specific
 Requires: msm-firmware-loader
+Requires: alsa-ucm-conf-msm8916
+Requires: qrtr
+Requires: rmtfs
+
 
 # Vibra
 Requires: libngf-qt5-qtfeedback
