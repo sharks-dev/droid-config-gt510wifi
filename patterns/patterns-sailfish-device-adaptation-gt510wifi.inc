@@ -20,7 +20,6 @@ Requires: mesa-libGLESv2
 Requires: mesa-libgbm
 Requires: wayland-egl
 Requires: qt5-plugin-platform-eglfs
-Requires: mainline-provides-dummy
 
 Requires: qt5-feedback-haptics-ffmemless
 Requires: pulseaudio-module-keepalive
