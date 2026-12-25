@@ -34,6 +34,7 @@ Obsoletes: ofono-configs-mer
 Obsoletes: ofono-configs-binder
 
 # gt510wifi / msm8916 specific
+Requires: gt510wifi-mainline-provides
 Requires: msm-firmware-loader
 Requires: alsa-ucm-conf-msm8916
 Requires: qrtr
