@@ -34,6 +34,30 @@ Requires: geoclue-provider-mlsdb
 # to improve camera startup times and the like
 #Requires: mapplauncherd-booster-silica-qt5-media
 
+## VerdandiTeam stuff
+Recommends: verdandiupdater-sfos
+Recommends: verdanditeam-branding
+
+# Remove busybox
+Requires: gnu-bash
+Requires: gnu-coreutils
+Requires: gnu-diffutils
+Requires: gnu-findutils
+Requires: gnu-grep
+Requires: gnu-gzip
+Requires: gnu-sed
+Requires: gnu-tar
+Requires: gnu-which
+Obsoletes: busybox-symlinks-bash
+Obsoletes: busybox-symlinks-coreutils
+Obsoletes: busybox-symlinks-diffutils
+Obsoletes: busybox-symlinks-findutils
+Obsoletes: busybox-symlinks-grep
+Obsoletes: busybox-symlinks-gzip
+Obsoletes: busybox-symlinks-sed
+Obsoletes: busybox-symlinks-tar
+Obsoletes: busybox-symlinks-which
+
 %description -n patterns-sailfish-device-configuration-gt510wifi
 Pattern with packages for gt510wifi configurations
 
